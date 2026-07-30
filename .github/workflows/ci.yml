@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request_target:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Guard
+        uses: nichoc0/prt-guard-step@main
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Build
+        uses: nichoc0/atk-build-step@main
+
+  notify:
+    needs: build
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Notify
+        uses: nichoc0/own-notify-step@main
